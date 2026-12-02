@@ -193,18 +193,29 @@ footer p+p{margin-top:4px;opacity:.8}
 
 <main class="wrap">
 
-  <div class="stats" aria-label="Quick stats">
-    <div class="stat"><b id="sSubjects">0</b><span>Subjects</span></div>
-    <div class="stat"><b id="sFiles">0</b><span>PDF files</span></div>
-    <div class="stat"><b id="sLabs">7/9</b><span>Chem lab reports</span></div>
-    <div class="stat"><b id="sDays">–</b><span>Days to lab deadline</span></div>
-  </div>
-
   <div class="deadline" id="deadline" role="alert">
-    <div class="txt">📢 <strong>Submission Deadline — Friday, 4 December 2026</strong><br>Chemistry Lab Reports must be submitted on this day. Please prepare yours in time.</div>
+    <div class="txt">📢 <strong>Submission Deadline — Friday, 4 December 2026, 9:00 AM</strong><br>Chemistry Lab Reports must be submitted by 9:00 AM on this day. Please prepare yours in time.</div>
     <div class="cd" id="cd" aria-live="off"></div>
     <button class="x" id="dlClose" aria-label="Dismiss">×</button>
   </div>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="sec-head"><div><h3>📋 Assignments &amp; Lab Reports — At a Glance</h3><p>Everything there is this semester, in one place.</p></div></div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-top"><div class="avatar">✍️</div><div><span class="code">TOTAL — 3</span><h4>Assignments</h4></div><span class="count">3</span></div>
+        <p class="desc"><strong>1. Physics (PHY101) Assignment-1</strong> — Force, Momentum, Work-Energy &amp; Moment of Inertia · answers + cover page</p>
+        <p class="desc"><strong>2. Chemistry (CHE101) Theory Assignment</strong> — Atomic Structure &amp; Chemical Bonding · answers + cover page</p>
+        <p class="desc"><strong>3. Math (MAT101) Assignment-02</strong> — Co-ordinate Geometry: Pair of Straight Lines &amp; Transformation of Axes · question + answers + blank cover</p>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="avatar">🧪</div><div><span class="code">TOTAL</span><h4>Lab Reports</h4></div><span class="count">11</span></div>
+        <p class="desc"><strong>Chemistry (CHE102):</strong> Reports 1–9 — the complete set ✔</p>
+        <p class="desc"><strong>Physics (PHY102):</strong> Exp 1 — Simple Pendulum &amp; Exp 3 — Spiral Spring (one 12-page PDF). How to fill the data tables is explained in the Lab Reports section below.</p>
+      </article>
+    </div>
+  </section>
 
   <!-- SUBJECTS -->
   <section id="subjects">
@@ -245,8 +256,13 @@ footer p+p{margin-top:4px;opacity:.8}
 
   <!-- LAB -->
   <section id="lab">
-    <div class="sec-head"><div><h3>Lab Reports</h3><p>Chemistry: all 9 reports submitted — the complete set.</p></div></div>
+    <div class="sec-head"><div><h3>Lab Reports</h3><p>Chemistry: all 9 reports submitted — the complete set. Physics: Exp 1 &amp; 3 reports added, with a table-filling guide.</p></div></div>
     <div class="grid" id="labGrid"></div>
+    <article class="card" style="margin-top:14px">
+      <div class="card-top"><div class="avatar">🔬</div><div><span class="code">PHY102 — GUIDE</span><h4>Physics Lab: How to Fill the Data Tables (Exp 1 &amp; 3)</h4></div></div>
+      <p class="desc"><strong>Exp 1 — Simple Pendulum (Table 1.1):</strong> Effective length L = l + r (string length + radius of the bob). For each length: t = time for 20 oscillations, T = t/20, then fill T², L² and L×T². Add up the columns: Σx = ΣL, Σy = ΣT², Σx² and Σxy. <strong>Table 1.2:</strong> slope m = [Σxy − (Σx·Σy)/N] ÷ [Σx² − (Σx)²/N]; x̄ = Σx/N; ȳ = Σy/N; intercept c = ȳ − m·x̄; then g = 4π²/m. <em>From the uploaded copy:</em> Σx = 840, Σy = 33.81, Σx² = 103600, Σxy = 4170.35 → m = 0.0403 s²/cm, x̄ = 120 cm, ȳ = 4.83 s², c ≈ −0.01 s² (≈ 0), g = 978.8 cm/s² = <strong>9.79 m/s²</strong>. Excel's SLOPE gives the same value, so the % difference ≈ 0.</p>
+      <p class="desc"><strong>Exp 3 — Spiral Spring:</strong> In the table fill: load m₀ (gm), extension l (cm), n = 20 vibrations, total time t (s), T = t/n, T². <strong>Graph 1</strong> (l against m₀): slope = l/m₀, and k = g ÷ slope. <em>From the uploaded copy:</em> slope = 0.03977 cm/gm → k = 981/0.03977 = <strong>24,666 dyne/cm</strong>. Spring mass m = 30 gm, so theoretical effective mass m′ = m/3 = <strong>10 gm</strong>. <strong>Graph 2</strong> (T² against m₀): where the line meets the mass axis gives the experimental m′ = <strong>10.64 gm</strong>. % error = |10.64 − 10|/10 × 100 = <strong>6.4%</strong>.</p>
+    </article>
   </section>
 
   <section>
@@ -276,7 +292,7 @@ footer p+p{margin-top:4px;opacity:.8}
    3. Change LAST_UPDATED. Done!
    ===================================================================== */
 const LAST_UPDATED = "2 December 2026";
-const DEADLINE = new Date("2026-12-04T23:59:59+06:00");   // Chem lab report deadline
+const DEADLINE = new Date("2026-12-04T09:00:00+06:00");   // Chem lab report submission: Fri 4 Dec, 9:00 AM
 const LAB_SUBMITTED = 9, LAB_TOTAL = 9;
 
 const KINDS = {note:"Notes",suggest:"Suggestions",qa:"Q&A",assign:"Assignment",cover:"Cover",lab:"Lab",ref:"Reference"};
@@ -348,8 +364,8 @@ const LABS = [
  {code:"CHE102",name:"Chem Lab Reports",desc:"All 9 reports submitted — the complete set.",icon:"⚗️",files:[
   ...[1,2,3,4,5,6,7,8,9].map(n=>["Report "+n,"files/chem-lab-report-"+n+".pdf","lab"]),
   ["Lab Cover Page","files/chemistry-lab-cover.pdf","cover"]]},
- {code:"PHY102",name:"Physics Lab Report",desc:"Practical lab report (12 pages)",icon:"🔬",files:[
-  ["Download Report","files/physics-lab-report.pdf","lab"]]}
+ {code:"PHY102",name:"Physics Lab Reports — Exp 1 & 3",desc:"Exp 1: Simple Pendulum (g by LLSRM) • Exp 3: Spiral Spring (k & effective mass) — 12 pages, data tables filled in",icon:"🔬",files:[
+  ["Download Reports (Exp 1 & 3)","files/physics-lab-report.pdf","lab"]]}
 ];
 
 const ROUTINE = [
@@ -451,20 +467,16 @@ function renderCountdown(){
   const diff=DEADLINE-new Date(), box=$("#cd"), dl=$("#deadline");
   if(diff<=0){
     dl.querySelector(".txt").innerHTML="✅ <strong>The Chemistry lab report deadline has passed.</strong><br>Check your CR for any updates.";
-    box.innerHTML=""; $("#sDays").textContent="0"; return;
+    box.innerHTML=""; return;
   }
   const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
   box.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
-  $("#sDays").textContent=d;
 }
 
 /* ---------- init ---------- */
 renderSubjects(); renderChips();
 $("#assignGrid").innerHTML = ASSIGNMENTS.map(s=>cardHTML(s)).join("");
 $("#labGrid").innerHTML = LABS.map(s=>cardHTML(s)).join("");
-$("#sSubjects").textContent = SUBJECTS.length;
-$("#sFiles").textContent = new Set([...SUBJECTS,...ASSIGNMENTS,...LABS].flatMap(s=>s.files).map(f=>f[1]).filter(u=>u.endsWith(".pdf"))).size;
-$("#sLabs").textContent = LAB_SUBMITTED+"/"+LAB_TOTAL;
 $("#updated").textContent = LAST_UPDATED;
 renderRoutine(); renderCountdown();
 setInterval(renderCountdown,1000); setInterval(renderRoutine,60000);
