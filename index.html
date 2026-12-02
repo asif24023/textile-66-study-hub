@@ -59,6 +59,8 @@ nav a:hover,nav a.active{background:rgba(255,255,255,.16);color:#fff}
 .btn-white:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .btn-ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35)}
 .btn-ghost:hover{background:rgba(255,255,255,.25)}
+.ov-link{color:inherit;text-decoration:none;border-bottom:1px dashed var(--brand);cursor:pointer}
+.ov-link:hover{color:var(--brand)}
 .btn-brand{background:var(--brand);color:#fff}
 .btn-brand:hover{background:var(--brand-d);color:#fff}
 
@@ -201,18 +203,18 @@ footer p+p{margin-top:4px;opacity:.8}
 
   <!-- OVERVIEW -->
   <section id="overview">
-    <div class="sec-head"><div><h3>📋 Assignments &amp; Lab Reports — At a Glance</h3><p>Everything there is this semester, in one place.</p></div></div>
+    <div class="sec-head"><div><h3>📋 Assignments &amp; Lab Reports — At a Glance</h3><p>Everything there is this semester, in one place. Tap any item to jump straight to its card.</p></div></div>
     <div class="grid">
       <article class="card">
         <div class="card-top"><div class="avatar">✍️</div><div><span class="code">TOTAL — 3</span><h4>Assignments</h4></div><span class="count">3</span></div>
-        <p class="desc"><strong>1. Physics (PHY101) Assignment-1</strong> — Force, Momentum, Work-Energy &amp; Moment of Inertia · answers + cover page</p>
-        <p class="desc"><strong>2. Chemistry (CHE101) Theory Assignment</strong> — Atomic Structure &amp; Chemical Bonding · answers + cover page</p>
-        <p class="desc"><strong>3. Math (MAT101) Assignment-02</strong> — Co-ordinate Geometry: Pair of Straight Lines &amp; Transformation of Axes · question + answers + blank cover</p>
+        <p class="desc"><a class="ov-link" href="#go-assign-phy101"><strong>1. Physics (PHY101) Assignment-1</strong> — Force, Momentum, Work-Energy &amp; Moment of Inertia · answers + cover page</a></p>
+        <p class="desc"><a class="ov-link" href="#go-assign-che101"><strong>2. Chemistry (CHE101) Theory Assignment</strong> — Atomic Structure &amp; Chemical Bonding · answers + cover page</a></p>
+        <p class="desc"><a class="ov-link" href="#go-assign-mat101"><strong>3. Math (MAT101) Assignment-02</strong> — Co-ordinate Geometry: Pair of Straight Lines &amp; Transformation of Axes · question + answers + blank cover</a></p>
       </article>
       <article class="card">
         <div class="card-top"><div class="avatar">🧪</div><div><span class="code">TOTAL</span><h4>Lab Reports</h4></div><span class="count">11</span></div>
-        <p class="desc"><strong>Chemistry (CHE102):</strong> Reports 1–9 — the complete set ✔</p>
-        <p class="desc"><strong>Physics (PHY102):</strong> Exp 1 — Simple Pendulum &amp; Exp 3 — Spiral Spring. Blank report book + filled copy — see the Lab Reports section.</p>
+        <p class="desc"><a class="ov-link" href="#go-lab-che102"><strong>Chemistry (CHE102):</strong> Reports 1–9 — the complete set ✔</a></p>
+        <p class="desc"><a class="ov-link" href="#go-lab-phy102"><strong>Physics (PHY102):</strong> Exp 1 — Simple Pendulum &amp; Exp 3 — Spiral Spring. Blank report book + filled copy.</a></p>
       </article>
     </div>
   </section>
@@ -473,6 +475,8 @@ function renderCountdown(){
 renderSubjects(); renderChips();
 $("#assignGrid").innerHTML = ASSIGNMENTS.map(s=>cardHTML(s)).join("");
 $("#labGrid").innerHTML = LABS.map(s=>cardHTML(s)).join("");
+document.querySelectorAll("#assignGrid .card").forEach(c=>c.id="go-assign-"+c.dataset.code.toLowerCase());
+document.querySelectorAll("#labGrid .card").forEach(c=>c.id="go-lab-"+c.dataset.code.toLowerCase());
 $("#updated").textContent = LAST_UPDATED;
 renderRoutine(); renderCountdown();
 setInterval(renderCountdown,1000); setInterval(renderRoutine,60000);
