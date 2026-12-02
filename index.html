@@ -212,7 +212,7 @@ footer p+p{margin-top:4px;opacity:.8}
       <article class="card">
         <div class="card-top"><div class="avatar">🧪</div><div><span class="code">TOTAL</span><h4>Lab Reports</h4></div><span class="count">11</span></div>
         <p class="desc"><strong>Chemistry (CHE102):</strong> Reports 1–9 — the complete set ✔</p>
-        <p class="desc"><strong>Physics (PHY102):</strong> Exp 1 — Simple Pendulum &amp; Exp 3 — Spiral Spring (one 12-page PDF). How to fill the data tables is explained in the Lab Reports section below.</p>
+        <p class="desc"><strong>Physics (PHY102):</strong> Exp 1 — Simple Pendulum &amp; Exp 3 — Spiral Spring. Blank report book + filled copy — see the Lab Reports section.</p>
       </article>
     </div>
   </section>
@@ -256,13 +256,8 @@ footer p+p{margin-top:4px;opacity:.8}
 
   <!-- LAB -->
   <section id="lab">
-    <div class="sec-head"><div><h3>Lab Reports</h3><p>Chemistry: all 9 reports submitted — the complete set. Physics: Exp 1 &amp; 3 reports added, with a table-filling guide.</p></div></div>
+    <div class="sec-head"><div><h3>Lab Reports</h3><p>Chemistry: all 9 reports submitted — the complete set. Physics: blank report book + filled copy (Exp 1 &amp; 3).</p></div></div>
     <div class="grid" id="labGrid"></div>
-    <article class="card" style="margin-top:14px">
-      <div class="card-top"><div class="avatar">🔬</div><div><span class="code">PHY102 — GUIDE</span><h4>Physics Lab: How to Fill the Data Tables (Exp 1 &amp; 3)</h4></div></div>
-      <p class="desc"><strong>Exp 1 — Simple Pendulum (Table 1.1):</strong> Effective length L = l + r (string length + radius of the bob). For each length: t = time for 20 oscillations, T = t/20, then fill T², L² and L×T². Add up the columns: Σx = ΣL, Σy = ΣT², Σx² and Σxy. <strong>Table 1.2:</strong> slope m = [Σxy − (Σx·Σy)/N] ÷ [Σx² − (Σx)²/N]; x̄ = Σx/N; ȳ = Σy/N; intercept c = ȳ − m·x̄; then g = 4π²/m. <em>From the uploaded copy:</em> Σx = 840, Σy = 33.81, Σx² = 103600, Σxy = 4170.35 → m = 0.0403 s²/cm, x̄ = 120 cm, ȳ = 4.83 s², c ≈ −0.01 s² (≈ 0), g = 978.8 cm/s² = <strong>9.79 m/s²</strong>. Excel's SLOPE gives the same value, so the % difference ≈ 0.</p>
-      <p class="desc"><strong>Exp 3 — Spiral Spring:</strong> In the table fill: load m₀ (gm), extension l (cm), n = 20 vibrations, total time t (s), T = t/n, T². <strong>Graph 1</strong> (l against m₀): slope = l/m₀, and k = g ÷ slope. <em>From the uploaded copy:</em> slope = 0.03977 cm/gm → k = 981/0.03977 = <strong>24,666 dyne/cm</strong>. Spring mass m = 30 gm, so theoretical effective mass m′ = m/3 = <strong>10 gm</strong>. <strong>Graph 2</strong> (T² against m₀): where the line meets the mass axis gives the experimental m′ = <strong>10.64 gm</strong>. % error = |10.64 − 10|/10 × 100 = <strong>6.4%</strong>.</p>
-    </article>
   </section>
 
   <section>
@@ -325,7 +320,7 @@ const SUBJECTS = [
   ["Suggestions & Answers","files/phy102-suggestions-answers.pdf","suggest"],
   ["Midterm Q&A","files/phy102-midterm-qa.pdf","qa"],
   ["Q6 Spring Answer","files/phy102-q6-spring-answer.pdf","qa"],
-  ["Physics Lab Report","files/physics-lab-report.pdf","lab"]]},
+  ["Physics Lab Reports (Blank + Filled)","#lab","lab"]]},
  {code:"MAT101",name:"Mathematics I",teacher:"Mehedi Hasan Sowrov",icon:"📐",files:[
   ["Midterm Suggestions","files/mat101-suggestions.pdf","suggest"],
   ["Functions","files/mat101-functions.pdf","note"],
@@ -364,8 +359,9 @@ const LABS = [
  {code:"CHE102",name:"Chem Lab Reports",desc:"All 9 reports submitted — the complete set.",icon:"⚗️",files:[
   ...[1,2,3,4,5,6,7,8,9].map(n=>["Report "+n,"files/chem-lab-report-"+n+".pdf","lab"]),
   ["Lab Cover Page","files/chemistry-lab-cover.pdf","cover"]]},
- {code:"PHY102",name:"Physics Lab Reports — Exp 1 & 3",desc:"Exp 1: Simple Pendulum (g by LLSRM) • Exp 3: Spiral Spring (k & effective mass) — 12 pages, data tables filled in",icon:"🔬",files:[
-  ["Download Reports (Exp 1 & 3)","files/physics-lab-report.pdf","lab"]]}
+ {code:"PHY102",name:"Physics Lab Reports — Exp 1 & 3",desc:"Two PDFs: the blank report book (tables empty) and the filled copy. Fill the blank one by following the filled copy.",icon:"🔬",files:[
+  ["Blank Report Book (Exp 1 & 3)","files/physics-lab-report-blank.pdf","lab"],
+  ["Filled Copy — Asif's Report","files/physics-lab-report.pdf","lab"]]}
 ];
 
 const ROUTINE = [
