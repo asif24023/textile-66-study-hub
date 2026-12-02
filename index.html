@@ -277,7 +277,7 @@ footer p+p{margin-top:4px;opacity:.8}
    ===================================================================== */
 const LAST_UPDATED = "2 December 2026";
 const DEADLINE = new Date("2026-12-04T23:59:59+06:00");   // Chem lab report deadline
-const LAB_SUBMITTED = 7, LAB_TOTAL = 9;
+const LAB_SUBMITTED = 9, LAB_TOTAL = 9;
 
 const KINDS = {note:"Notes",suggest:"Suggestions",qa:"Q&A",assign:"Assignment",cover:"Cover",lab:"Lab",ref:"Reference"};
 
@@ -346,7 +346,7 @@ const ASSIGNMENTS = [
 
 const LABS = [
  {code:"CHE102",name:"Chem Lab Reports",desc:"Reports 1–7 submitted. More will be added — 9 in total.",icon:"⚗️",files:[
-  ...[1,2,3,4,5,6,7].map(n=>["Report "+n,"files/chem-lab-report-"+n+".pdf","lab"]),
+  ...[1,2,3,4,5,6,7,8,9].map(n=>["Report "+n,"files/chem-lab-report-"+n+".pdf","lab"]),
   ["Lab Cover Page","files/chemistry-lab-cover.pdf","cover"]]},
  {code:"PHY102",name:"Physics Lab Report",desc:"Practical lab report (12 pages)",icon:"🔬",files:[
   ["Download Report","files/physics-lab-report.pdf","lab"]]}
