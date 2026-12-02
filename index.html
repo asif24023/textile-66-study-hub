@@ -5,206 +5,500 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Textile 66 — Study Hub</title>
 <meta name="description" content="Notes, assignments, lab reports and routine for Batch 66, BSc in Textile Engineering, University of South Asia.">
+<meta name="theme-color" content="#0e7c7b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧵</text></svg>">
 <style>
-  :root{--teal:#0e7c7b;--teal-dark:#0a5e5d;--ink:#1c2b2a;--muted:#5b6b69;--bg:#f4f8f7;--card:#ffffff;--line:#dce8e6}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-  header{background:var(--teal);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-  header .wrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-  header h1{font-size:20px;margin-right:auto}
-  nav a{color:#dff3f2;text-decoration:none;font-size:14px;margin-right:14px}
-  nav a:hover{color:#fff;text-decoration:underline}
-  .hero{background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff;padding:38px 16px 30px;text-align:center}
-  .hero h2{font-size:30px;margin-bottom:6px}
-  .hero p{color:#d7efee;font-size:15px}
-  .btn{display:inline-block;background:#fff;color:var(--teal-dark);font-weight:600;padding:11px 22px;border-radius:8px;text-decoration:none;margin-top:16px}
-  .btn:hover{background:#e8f5f4}
-  main{max-width:960px;margin:0 auto;padding:22px 14px 40px}
-  section{margin-bottom:34px}
-  h3.sec{font-size:21px;color:var(--teal-dark);border-bottom:3px solid var(--teal);display:inline-block;padding-bottom:3px;margin-bottom:14px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-  .card h4{font-size:16px;margin-bottom:2px}
-  .card .code{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:.4px}
-  .card p{color:var(--muted);font-size:14px}
-  .card a.file{display:inline-block;margin:8px 8px 0 0;background:var(--teal);color:#fff;padding:7px 14px;border-radius:6px;text-decoration:none;font-size:13.5px;font-weight:600}
-  .card a.file:hover{background:var(--teal-dark)}
-  .card a.alt{background:#e8f5f4;color:var(--teal-dark);border:1px solid var(--teal)}
-  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  th,td{padding:9px 12px;text-align:left;font-size:14.5px;border-bottom:1px solid var(--line)}
-  th{background:#e8f5f4;color:var(--teal-dark)}
-  tr:last-child td{border-bottom:none}
-  .notice{background:#fff8e6;border:1px solid #eed9a0;border-radius:10px;padding:14px 16px;font-size:14.5px}
-  .deadline{background:#fdecec;border:2px solid #d64545;border-radius:10px;padding:14px 16px;font-size:15px}
-  .deadline strong{color:#b02a2a}
-  footer{background:var(--teal-dark);color:#cfe8e7;text-align:center;padding:18px 14px;font-size:13.5px}
-  @media(max-width:560px){.hero h2{font-size:24px}header h1{font-size:17px}}
+:root{
+  --brand:#0e7c7b;--brand-d:#0a5e5d;--brand-l:#e6f4f3;--accent:#f59e0b;
+  --ink:#14211f;--muted:#5a6b69;--bg:#f3f7f6;--card:#fff;--line:#dbe7e5;
+  --danger:#c62f2f;--danger-bg:#fdeeee;--warn-bg:#fff8e6;--warn-line:#ecd696;
+  --shadow:0 1px 2px rgba(10,40,38,.06),0 6px 18px rgba(10,40,38,.06);
+  --radius:14px;
+}
+:root[data-theme="dark"]{
+  --brand:#2bb3b1;--brand-d:#7fe0de;--brand-l:#14302f;--ink:#e6f1f0;--muted:#97aaa8;
+  --bg:#0c1615;--card:#13211f;--line:#233835;--danger:#ff7b7b;--danger-bg:#2c1717;
+  --warn-bg:#2b2412;--warn-line:#5a4a1c;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;transition:background .25s,color .25s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(14,124,123,.96);backdrop-filter:blur(8px);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+:root[data-theme="dark"] header{background:rgba(10,30,29,.96)}
+header .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.logo{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:4px}
+nav a{color:#e3f6f5;text-decoration:none;font-size:14px;padding:7px 11px;border-radius:8px;transition:.15s}
+nav a:hover,nav a.active{background:rgba(255,255,255,.16);color:#fff}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:38px;height:38px;border-radius:10px;font-size:17px;cursor:pointer;transition:.15s}
+.icon-btn:hover{background:rgba(255,255,255,.26)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-d) 100%);color:#fff;padding:46px 0 70px;position:relative;overflow:hidden}
+:root[data-theme="dark"] .hero{background:linear-gradient(135deg,#0d3f3e,#08201f)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero:before{width:340px;height:340px;right:-90px;top:-120px}
+.hero:after{width:220px;height:220px;left:-70px;bottom:-110px}
+.hero .wrap{position:relative;text-align:center}
+.pill{display:inline-block;background:rgba(255,255,255,.16);padding:5px 14px;border-radius:99px;font-size:13px;margin-bottom:14px}
+.hero h2{font-size:clamp(26px,5vw,40px);line-height:1.2;margin-bottom:8px}
+.hero p.sub{color:#d3efee;font-size:16px}
+.search{margin:24px auto 0;max-width:560px;position:relative}
+.search input{width:100%;border:0;border-radius:14px;padding:15px 48px 15px 46px;font-size:16px;background:#fff;color:#14211f;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+:root[data-theme="dark"] .search input{background:#13211f;color:#e6f1f0}
+.search .s-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px}
+.search kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--line);color:var(--muted);border-radius:6px;padding:2px 8px;font-size:12px;font-family:inherit}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:14.5px;text-decoration:none;border:0;cursor:pointer;transition:.15s}
+.btn-white{background:#fff;color:var(--brand-d)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.25)}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-brand:hover{background:var(--brand-d);color:#fff}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-40px;position:relative;z-index:2}
+.stat{background:var(--card);border-radius:var(--radius);padding:16px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--line)}
+.stat b{display:block;font-size:26px;color:var(--brand)}
+.stat span{font-size:13px;color:var(--muted)}
+
+main{padding:26px 0 50px}
+section{margin-top:38px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.sec-head h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.sec-head h3:before{content:"";width:5px;height:24px;background:var(--brand);border-radius:4px}
+.sec-head p{color:var(--muted);font-size:14px}
+
+/* Alert / countdown */
+.deadline{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--danger-bg);border:1px solid var(--danger);border-left-width:6px;border-radius:var(--radius);padding:16px 18px;margin-top:26px}
+.deadline .txt{flex:1;min-width:220px;font-size:15px}
+.deadline strong{color:var(--danger)}
+.cd{display:flex;gap:8px}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;min-width:56px}
+.cd b{display:block;font-size:20px;color:var(--danger);font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.x{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;align-self:flex-start}
+
+/* Next class widget */
+.next{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.next .dot{width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.2);flex:none}
+.next.off .dot{background:var(--muted);box-shadow:none}
+.next small{color:var(--muted);display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
+
+/* Chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px;font-size:13.5px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--brand)}
+.card-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.avatar{width:46px;height:46px;border-radius:12px;background:var(--brand-l);display:grid;place-items:center;font-size:23px;flex:none}
+.card h4{font-size:16.5px;line-height:1.25}
+.code{color:var(--brand);font-weight:700;font-size:12.5px;letter-spacing:.6px}
+.teacher{color:var(--muted);font-size:13.5px}
+.count{margin-left:auto;background:var(--brand-l);color:var(--brand-d);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.card .desc{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.files{list-style:none;display:flex;flex-direction:column;gap:6px}
+.files a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;transition:.12s;background:var(--bg)}
+.files a:hover{border-color:var(--brand);background:var(--brand-l)}
+.files .t{flex:1}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:2px 8px;border-radius:6px;text-transform:uppercase;flex:none}
+.k-note{background:#dbeafe;color:#1e40af}.k-suggest{background:#fef3c7;color:#92400e}
+.k-qa{background:#ede9fe;color:#5b21b6}.k-assign{background:#dcfce7;color:#166534}
+.k-cover{background:#f1f5f9;color:#475569}.k-lab{background:#ffe4e6;color:#9f1239}
+.k-ref{background:#cffafe;color:#155e75}
+:root[data-theme="dark"] .tag{filter:brightness(.9)}
+.files .more{display:none}
+.files.open .more{display:flex}
+.toggle{margin-top:10px;background:none;border:0;color:var(--brand);font-weight:600;font-size:13.5px;cursor:pointer;align-self:flex-start;padding:4px 2px}
+.hidden{display:none!important}
+.empty{text-align:center;color:var(--muted);padding:34px;border:2px dashed var(--line);border-radius:var(--radius)}
+
+/* Table */
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;font-size:14.5px;border-bottom:1px solid var(--line)}
+th{background:var(--brand-l);color:var(--brand-d);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+tr:last-child td{border-bottom:0}
+tr.today td{background:var(--brand-l);font-weight:600}
+tr.today td:first-child{border-left:4px solid var(--brand)}
+.loc{color:var(--muted);font-size:13.5px;margin-top:8px}
+
+/* Exam */
+.exam{display:block;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);cursor:zoom-in;background:#fff}
+.exam img{width:100%;display:block}
+.exam .zoom{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:99px}
+dialog{border:0;background:transparent;max-width:96vw;max-height:96vh;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog img{max-width:96vw;max-height:90vh;border-radius:10px;display:block;background:#fff}
+dialog button{position:absolute;top:6px;right:6px;background:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+
+.notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 18px;font-size:14.5px}
+.notice a{color:var(--brand-d);font-weight:600}
+
+footer{background:var(--brand-d);color:#d3efee;padding:26px 0;text-align:center;font-size:13.5px}
+:root[data-theme="dark"] footer{background:#08201f}
+footer p+p{margin-top:4px;opacity:.8}
+#top{position:fixed;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+#top.show{opacity:1;pointer-events:auto}
+
+@media(max-width:720px){
+  nav{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .search kbd{display:none}
+  .grid{grid-template-columns:1fr}
+  th,td{padding:10px;font-size:13.5px}
+}
+@media print{header,.hero,.stats,#top,.chips,.search,.toggle,.x{display:none!important}.files .more{display:flex!important}.card{break-inside:avoid;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+
 <header>
   <div class="wrap">
-    <h1>🧵 Textile 66 — Study Hub</h1>
-    <nav>
-      <a href="#subjects">Subjects</a><a href="#routine">Routine</a><a href="#assignments">Assignments</a><a href="#lab">Lab Reports</a>
+    <a class="logo" href="#top-of-page">🧵 Textile 66 · Study Hub</a>
+    <nav aria-label="Main">
+      <a href="#subjects">Subjects</a><a href="#exam">Exam</a><a href="#routine">Routine</a><a href="#assignments">Assignments</a><a href="#lab">Lab Reports</a>
     </nav>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Dark / light">🌙</button>
   </div>
 </header>
 
-<div class="hero">
-  <h2>Batch 66 — All Study Materials in One Place</h2>
-  <p>BSc in Textile Engineering • University of South Asia</p>
+<div class="hero" id="top-of-page">
+  <div class="wrap">
+    <span class="pill">BSc in Textile Engineering • University of South Asia</span>
+    <h2>Batch 66 — All Study Materials<br>in One Place</h2>
+    <p class="sub">Notes, suggestions, assignments &amp; lab reports. Search, tap, download.</p>
+    <div class="search">
+      <span class="s-ico">🔍</span>
+      <input id="q" type="search" placeholder="Search notes… e.g. wool, limits, report 3" aria-label="Search all materials" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="https://drive.google.com/drive/folders/1HJXP7rsVnHnw7ulUOKoTLH_v3FGOo8lf" target="_blank" rel="noopener">📂 Full Notes Library (Drive)</a>
+      <a class="btn btn-ghost" href="#exam">📝 Final Exam Routine</a>
+    </div>
+  </div>
 </div>
 
-<main>
-<section>
-  <div class="deadline">
-    📢 <strong>Submission Deadline — Friday, 4 December 2026:</strong> Chemistry Lab Reports must be submitted on this day. Please prepare yours in time.
+<main class="wrap">
+
+  <div class="stats" aria-label="Quick stats">
+    <div class="stat"><b id="sSubjects">0</b><span>Subjects</span></div>
+    <div class="stat"><b id="sFiles">0</b><span>PDF files</span></div>
+    <div class="stat"><b id="sLabs">7/9</b><span>Chem lab reports</span></div>
+    <div class="stat"><b id="sDays">–</b><span>Days to lab deadline</span></div>
   </div>
-</section>
 
-<section id="final-routine">
-  <h3 class="sec">Final Exam Routine — Fall 2026</h3>
-  <a href="files/final-exam-routine-batch66.png" target="_blank" rel="noopener">
-    <img src="files/final-exam-routine-batch66.png" alt="Batch 66 Final Examination Routine — Fall 2026" style="width:100%;border:1px solid var(--line);border-radius:10px;display:block">
-  </a>
-  <p style="margin-top:10px">
-    <a class="file" href="files/final-exam-routine-batch66.pdf" style="display:inline-block;background:var(--teal);color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600">Download Routine (PDF)</a>
-  </p>
-</section>
-
-<section id="subjects">
-  <h3 class="sec">Subjects &amp; Teachers</h3>
-  <p style="color:var(--muted);font-size:14px;margin:-6px 0 12px">Every PDF of each subject is listed under its own card.</p>
-  <div class="grid">
-    <div class="card"><span class="code">CHE101</span><h4>Chemistry I (Theory)</h4><p>Tania Nazneen</p>
-      <a class="file" href="files/che101-solution-and-concentration.pdf">Solution &amp; Concentration</a>
-      <a class="file" href="files/che101-questions-simple-answers.pdf">Questions — Simple Answers</a>
-      <a class="file" href="files/che101-questions-original.pdf">Questions (Original)</a>
-      <a class="file" href="files/che101-solution-qa.pdf">Solution — Q&amp;A (10 Questions)</a>
-      <a class="file" href="files/chemistry-assignment-easy-answers.pdf">Assignment — Easy Answers</a>
-      <a class="file" href="files/chemistry-assignment-complete.pdf">Assignment — Complete</a>
-      <a class="file" href="files/chemistry-assignment-cover.pdf">Assignment Cover</a>
-      <a class="file alt" href="files/che101-periodic-table.pdf">Periodic Table</a></div>
-    <div class="card"><span class="code">CHE102</span><h4>Chemistry I (Practical)</h4><p>Md. Ataur Rahman (Dolon)</p>
-      <a class="file" href="files/che102-practical-sheet.pdf">Practical Sheet (Acid &amp; Basic Radicals)</a>
-      <a class="file" href="files/chemistry-lab-cover.pdf">Lab Cover Page</a>
-      <a class="file alt" href="#lab">Lab Reports 1–7 ↓</a></div>
-    <div class="card"><span class="code">PHY101</span><h4>Physics I (Theory)</h4><p>Md. Kamrul Hasan Khan</p>
-      <a class="file" href="files/phy101-midterm-suggestions.pdf">Midterm Suggestions (Solved)</a>
-      <a class="file" href="files/phy101-midterm-answers.pdf">Midterm Answers</a>
-      <a class="file" href="files/phy101-force-and-motion.pdf">Force &amp; Motion</a>
-      <a class="file" href="files/phy101-work-energy-power.pdf">Work, Energy &amp; Power</a>
-      <a class="file" href="files/phy101-elastic-inelastic-collision.pdf">Elastic &amp; Inelastic Collision</a>
-      <a class="file" href="files/phy101-rotational-kinematics.pdf">Rotational Kinematics</a>
-      <a class="file" href="files/physics-assignment-1-answers.pdf">Assignment-1 Answers</a>
-      <a class="file alt" href="files/physics-assignment-cover.pdf">Assignment Cover</a></div>
-    <div class="card"><span class="code">PHY102</span><h4>Physics I (Practical)</h4><p>Asif Karim</p>
-      <a class="file" href="files/phy102-lab-manual.pdf">Lab Manual</a>
-      <a class="file" href="files/phy102-suggestions-answers.pdf">Suggestions &amp; Answers</a>
-      <a class="file" href="files/phy102-midterm-qa.pdf">Midterm Q&amp;A</a>
-      <a class="file" href="files/phy102-q6-spring-answer.pdf">Q6 Spring Answer</a>
-      <a class="file alt" href="files/physics-lab-report.pdf">Physics Lab Report</a></div>
-    <div class="card"><span class="code">MAT101</span><h4>Mathematics I</h4><p>Mehedi Hasan Sowrov</p>
-      <a class="file" href="files/mat101-suggestions.pdf">Midterm Suggestions</a>
-      <a class="file" href="files/mat101-functions.pdf">Functions</a>
-      <a class="file" href="files/mat101-limits.pdf">Limits</a>
-      <a class="file" href="files/mat101-integral-calculus.pdf">Integral Calculus</a>
-      <a class="file" href="files/mat101-rolle-mvt-sheet.pdf">Rolle &amp; MVT Sheet</a>
-      <a class="file" href="files/mat101-gamma-function.pdf">Gamma Function</a>
-      <a class="file" href="files/straightline-notes-1.pdf">Straight Line Notes 1</a>
-      <a class="file" href="files/straightline-notes-2.pdf">Straight Line Notes 2</a>
-      <a class="file alt" href="#assignments">Assignment-02 ↓</a></div>
-    <div class="card"><span class="code">TRM107</span><h4>Textile Raw Materials I</h4><p>Mst. Sormi Shattar</p>
-      <a class="file" href="files/trm107-suggestions-answers.pdf">Suggestions with Answers</a>
-      <a class="file" href="files/trm107-midterm-answers.pdf">Midterm Answers</a>
-      <a class="file" href="files/trm107-wool-fiber.pdf">Wool Fiber</a>
-      <a class="file" href="files/trm107-flax.pdf">Flax</a>
-      <a class="file" href="files/trm107-silk.pdf">Silk</a>
-      <a class="file" href="files/trm107-assignment-cover.pdf">Assignment Cover</a>
-      <a class="file alt" href="https://drive.google.com/file/d/1lO9g2luYTlHI2SRu32GFARS6Xzwb4gv9/view" target="_blank" rel="noopener">Full Book (Drive)</a></div>
+  <div class="deadline" id="deadline" role="alert">
+    <div class="txt">📢 <strong>Submission Deadline — Friday, 4 December 2026</strong><br>Chemistry Lab Reports must be submitted on this day. Please prepare yours in time.</div>
+    <div class="cd" id="cd" aria-live="off"></div>
+    <button class="x" id="dlClose" aria-label="Dismiss">×</button>
   </div>
-</section>
 
-<section id="routine">
-  <h3 class="sec">Class Routine</h3>
-  <table>
-    <tr><th>Day</th><th>Time</th><th>Class</th></tr>
-    <tr><td>Thursday</td><td>8:00 – 9:30 PM</td><td>CHE101 Theory (Online)</td></tr>
-    <tr><td>Friday</td><td>9:00 – 10:30 AM</td><td>CHE102 — Chemistry Lab</td></tr>
-    <tr><td>Friday</td><td>10:30 AM – 12:00 PM</td><td>PHY102 — Physics Lab</td></tr>
-    <tr><td>Friday</td><td>12:00 – 1:30 PM</td><td>TRM107 (Room M1102)</td></tr>
-    <tr><td>Friday</td><td>2:00 – 3:30 PM</td><td>PHY101 (Room M2103)</td></tr>
-    <tr><td>Friday</td><td>3:30 – 5:00 PM</td><td>MAT101 (Room M2103)</td></tr>
-  </table>
-  <p style="color:var(--muted);font-size:13.5px;margin-top:6px">Permanent Campus, Aminbazar, Savar</p>
-</section>
+  <!-- SUBJECTS -->
+  <section id="subjects">
+    <div class="sec-head">
+      <div><h3>Subjects &amp; Teachers</h3><p>Every PDF of each subject is listed under its own card.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+    </div>
+    <div class="grid" id="subjectGrid"></div>
+    <div class="empty hidden" id="noRes">😕 Nothing matched your search. Try a shorter word, or clear the filter.</div>
+  </section>
 
-<section id="assignments">
-  <h3 class="sec">Assignments</h3>
-  <div class="grid">
-    <div class="card">
-      <span class="code">MAT101</span>
-      <h4>Assignment-02 — Co-ordinate Geometry</h4>
-      <p>Pair of Straight Lines &amp; Transformation of Axes</p>
-      <a class="file" href="files/mat101-assignment-02-question.pdf">Question</a>
-      <a class="file" href="files/mat101-assignment-02-answers.pdf">Answers (Khata Style)</a>
-      <a class="file alt" href="files/mat101-assignment-cover-blank.pdf">Blank Cover Page</a>
-    </div>
-    <div class="card">
-      <span class="code">CHE101</span>
-      <h4>Chemistry Theory Assignment</h4>
-      <p>Atomic Structure and Chemical Bonding</p>
-      <a class="file" href="files/chemistry-assignment-easy-answers.pdf">Easy Answers (23 Q&amp;A)</a>
-      <a class="file" href="files/chemistry-assignment-complete.pdf">Complete (Q14 Diagrams)</a>
-      <a class="file alt" href="files/chemistry-assignment-cover.pdf">Cover Page</a>
-    </div>
-    <div class="card">
-      <span class="code">PHY101</span>
-      <h4>Physics Assignment-1</h4>
-      <p>Force, Momentum, Work-Energy and Moment of Inertia</p>
-      <a class="file" href="files/physics-assignment-1-answers.pdf">Answers</a>
-      <a class="file alt" href="files/physics-assignment-cover.pdf">Cover Page</a>
-    </div>
-  </div>
-</section>
+  <!-- EXAM -->
+  <section id="exam">
+    <div class="sec-head"><div><h3>Final Exam Routine — Fall 2026</h3><p>Tap the image to zoom.</p></div>
+      <a class="btn btn-brand" href="files/final-exam-routine-batch66.pdf" download>⬇ Download Routine (PDF)</a></div>
+    <a class="exam" href="files/final-exam-routine-batch66.png" id="examImg" aria-label="Open exam routine full size">
+      <img src="files/final-exam-routine-batch66.png" alt="Batch 66 Final Examination Routine — Fall 2026" loading="lazy">
+      <span class="zoom">🔎 Tap to zoom</span>
+    </a>
+  </section>
 
-<section id="lab">
-  <h3 class="sec">Lab Reports</h3>
-  <div class="grid">
-    <div class="card">
-      <span class="code">CHE102</span>
-      <h4>Chem Lab Reports</h4>
-      <p>Reports 1–7 (submitted). More will be added as they are submitted — 9 in total.</p>
-      <a class="file" href="files/chem-lab-report-1.pdf">Report 1</a>
-      <a class="file" href="files/chem-lab-report-2.pdf">Report 2</a>
-      <a class="file" href="files/chem-lab-report-3.pdf">Report 3</a>
-      <a class="file" href="files/chem-lab-report-4.pdf">Report 4</a>
-      <a class="file" href="files/chem-lab-report-5.pdf">Report 5</a>
-      <a class="file" href="files/chem-lab-report-6.pdf">Report 6</a>
-      <a class="file" href="files/chem-lab-report-7.pdf">Report 7</a>
-      <a class="file alt" href="files/chemistry-lab-cover.pdf">Lab Cover Page</a>
-    </div>
-    <div class="card">
-      <span class="code">PHY102</span>
-      <h4>Physics Lab Report</h4>
-      <p>Practical lab report (12 pages)</p>
-      <a class="file" href="files/physics-lab-report.pdf">Download</a>
-    </div>
-  </div>
-</section>
+  <!-- ROUTINE -->
+  <section id="routine">
+    <div class="sec-head"><div><h3>Class Routine</h3><p>Today's classes are highlighted.</p></div></div>
+    <div class="next" id="next"></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Day</th><th>Time</th><th>Class</th><th>Room</th></tr></thead>
+      <tbody id="routineBody"></tbody>
+    </table></div>
+    <p class="loc">📍 Permanent Campus, Aminbazar, Savar</p>
+  </section>
 
-<section>
-  <h3 class="sec">Notice</h3>
-  <div class="notice">
-    📚 <strong>Central Library:</strong> University of South Asia students get free access to <strong>Research4Life</strong> (Hinari, AGORA, ARDI, OARE, GOALI) for research journals and books —
-    <a href="https://portal.research4life.org/" target="_blank" rel="noopener">portal.research4life.org</a>. Login details are on the Central Library notice board.
-  </div>
-</section>
+  <!-- ASSIGNMENTS -->
+  <section id="assignments">
+    <div class="sec-head"><div><h3>Assignments</h3><p>Questions, answers and blank cover pages.</p></div></div>
+    <div class="grid" id="assignGrid"></div>
+  </section>
+
+  <!-- LAB -->
+  <section id="lab">
+    <div class="sec-head"><div><h3>Lab Reports</h3><p>Chemistry: reports 1–7 submitted; more will be added (9 in total).</p></div></div>
+    <div class="grid" id="labGrid"></div>
+  </section>
+
+  <section>
+    <div class="notice">📚 <strong>Central Library:</strong> University of South Asia students get free access to <strong>Research4Life</strong> (Hinari, AGORA, ARDI, OARE, GOALI) for research journals and books — <a href="https://portal.research4life.org/" target="_blank" rel="noopener">portal.research4life.org</a>. Login details are on the Central Library notice board.</div>
+  </section>
+
+  <noscript><p class="notice" style="margin-top:20px">⚠ Please enable JavaScript to see the subjects and file lists. You can still open the <a href="https://drive.google.com/drive/folders/1HJXP7rsVnHnw7ulUOKoTLH_v3FGOo8lf">Drive library</a>.</p></noscript>
 </main>
 
 <footer>
-  Managed by the CRs of Batch 66 • Only CRs can add new notes • For any note, contact your CR.
+  <div class="wrap">
+    <p>Managed by the CRs of Batch 66 • Only CRs can add new notes • For any note, contact your CR.</p>
+    <p>Last updated: <span id="updated">2 December 2026</span></p>
+  </div>
 </footer>
+
+<button id="top" aria-label="Back to top">↑</button>
+<dialog id="lb"><button aria-label="Close">✕</button><img alt="Final exam routine, full size" src=""></dialog>
+
+<script>
+/* =====================================================================
+   HOW TO ADD A NEW FILE  (CRs only)
+   1. Upload the PDF into the  files/  folder on GitHub.
+   2. Add one line below inside the right subject:
+        ["Title shown on site","files/your-file.pdf","kind"]
+      kind = note | suggest | qa | assign | cover | lab | ref
+   3. Change LAST_UPDATED. Done!
+   ===================================================================== */
+const LAST_UPDATED = "2 December 2026";
+const DEADLINE = new Date("2026-12-04T23:59:59+06:00");   // Chem lab report deadline
+const LAB_SUBMITTED = 7, LAB_TOTAL = 9;
+
+const KINDS = {note:"Notes",suggest:"Suggestions",qa:"Q&A",assign:"Assignment",cover:"Cover",lab:"Lab",ref:"Reference"};
+
+const SUBJECTS = [
+ {code:"CHE101",name:"Chemistry I (Theory)",teacher:"Tania Nazneen",icon:"🧪",files:[
+  ["Solution & Concentration","files/che101-solution-and-concentration.pdf","note"],
+  ["Questions — Simple Answers","files/che101-questions-simple-answers.pdf","qa"],
+  ["Questions (Original)","files/che101-questions-original.pdf","qa"],
+  ["Solution — Q&A (10 Questions)","files/che101-solution-qa.pdf","qa"],
+  ["Assignment — Easy Answers","files/chemistry-assignment-easy-answers.pdf","assign"],
+  ["Assignment — Complete","files/chemistry-assignment-complete.pdf","assign"],
+  ["Assignment Cover","files/chemistry-assignment-cover.pdf","cover"],
+  ["Periodic Table","files/che101-periodic-table.pdf","ref"]]},
+ {code:"CHE102",name:"Chemistry I (Practical)",teacher:"Md. Ataur Rahman (Dolon)",icon:"⚗️",files:[
+  ["Practical Sheet (Acid & Basic Radicals)","files/che102-practical-sheet.pdf","note"],
+  ["Lab Cover Page","files/chemistry-lab-cover.pdf","cover"],
+  ["Lab Reports 1–7 (see Lab Reports section)","#lab","lab"]]},
+ {code:"PHY101",name:"Physics I (Theory)",teacher:"Md. Kamrul Hasan Khan",icon:"⚛️",files:[
+  ["Midterm Suggestions (Solved)","files/phy101-midterm-suggestions.pdf","suggest"],
+  ["Midterm Answers","files/phy101-midterm-answers.pdf","qa"],
+  ["Force & Motion","files/phy101-force-and-motion.pdf","note"],
+  ["Work, Energy & Power","files/phy101-work-energy-power.pdf","note"],
+  ["Elastic & Inelastic Collision","files/phy101-elastic-inelastic-collision.pdf","note"],
+  ["Rotational Kinematics","files/phy101-rotational-kinematics.pdf","note"],
+  ["Assignment-1 Answers","files/physics-assignment-1-answers.pdf","assign"],
+  ["Assignment Cover","files/physics-assignment-cover.pdf","cover"]]},
+ {code:"PHY102",name:"Physics I (Practical)",teacher:"Asif Karim",icon:"🔬",files:[
+  ["Lab Manual","files/phy102-lab-manual.pdf","note"],
+  ["Suggestions & Answers","files/phy102-suggestions-answers.pdf","suggest"],
+  ["Midterm Q&A","files/phy102-midterm-qa.pdf","qa"],
+  ["Q6 Spring Answer","files/phy102-q6-spring-answer.pdf","qa"],
+  ["Physics Lab Report","files/physics-lab-report.pdf","lab"]]},
+ {code:"MAT101",name:"Mathematics I",teacher:"Mehedi Hasan Sowrov",icon:"📐",files:[
+  ["Midterm Suggestions","files/mat101-suggestions.pdf","suggest"],
+  ["Functions","files/mat101-functions.pdf","note"],
+  ["Limits","files/mat101-limits.pdf","note"],
+  ["Integral Calculus","files/mat101-integral-calculus.pdf","note"],
+  ["Rolle & MVT Sheet","files/mat101-rolle-mvt-sheet.pdf","note"],
+  ["Gamma Function","files/mat101-gamma-function.pdf","note"],
+  ["Straight Line Notes 1","files/straightline-notes-1.pdf","note"],
+  ["Straight Line Notes 2","files/straightline-notes-2.pdf","note"],
+  ["Assignment-02 (see Assignments section)","#assignments","assign"]]},
+ {code:"TRM107",name:"Textile Raw Materials I",teacher:"Mst. Sormi Shattar",icon:"🧶",files:[
+  ["Suggestions with Answers","files/trm107-suggestions-answers.pdf","suggest"],
+  ["Midterm Answers","files/trm107-midterm-answers.pdf","qa"],
+  ["Wool Fiber","files/trm107-wool-fiber.pdf","note"],
+  ["Flax","files/trm107-flax.pdf","note"],
+  ["Silk","files/trm107-silk.pdf","note"],
+  ["Assignment Cover","files/trm107-assignment-cover.pdf","cover"],
+  ["Full Book (Google Drive)","https://drive.google.com/file/d/1lO9g2luYTlHI2SRu32GFARS6Xzwb4gv9/view","ref"]]}
+];
+
+const ASSIGNMENTS = [
+ {code:"MAT101",name:"Assignment-02 — Co-ordinate Geometry",desc:"Pair of Straight Lines & Transformation of Axes",icon:"📐",files:[
+  ["Question","files/mat101-assignment-02-question.pdf","assign"],
+  ["Answers (Khata Style)","files/mat101-assignment-02-answers.pdf","assign"],
+  ["Blank Cover Page","files/mat101-assignment-cover-blank.pdf","cover"]]},
+ {code:"CHE101",name:"Chemistry Theory Assignment",desc:"Atomic Structure and Chemical Bonding",icon:"🧪",files:[
+  ["Easy Answers (23 Q&A)","files/chemistry-assignment-easy-answers.pdf","assign"],
+  ["Complete (Q14 Diagrams)","files/chemistry-assignment-complete.pdf","assign"],
+  ["Cover Page","files/chemistry-assignment-cover.pdf","cover"]]},
+ {code:"PHY101",name:"Physics Assignment-1",desc:"Force, Momentum, Work-Energy and Moment of Inertia",icon:"⚛️",files:[
+  ["Answers","files/physics-assignment-1-answers.pdf","assign"],
+  ["Cover Page","files/physics-assignment-cover.pdf","cover"]]}
+];
+
+const LABS = [
+ {code:"CHE102",name:"Chem Lab Reports",desc:"Reports 1–7 submitted. More will be added — 9 in total.",icon:"⚗️",files:[
+  ...[1,2,3,4,5,6,7].map(n=>["Report "+n,"files/chem-lab-report-"+n+".pdf","lab"]),
+  ["Lab Cover Page","files/chemistry-lab-cover.pdf","cover"]]},
+ {code:"PHY102",name:"Physics Lab Report",desc:"Practical lab report (12 pages)",icon:"🔬",files:[
+  ["Download Report","files/physics-lab-report.pdf","lab"]]}
+];
+
+const ROUTINE = [
+ {d:4,day:"Thursday",s:20*60,e:21*60+30,time:"8:00 – 9:30 PM",cls:"CHE101 Theory (Online)",room:"Online"},
+ {d:5,day:"Friday",s:9*60,e:10*60+30,time:"9:00 – 10:30 AM",cls:"CHE102 — Chemistry Lab",room:"Lab"},
+ {d:5,day:"Friday",s:10*60+30,e:12*60,time:"10:30 AM – 12:00 PM",cls:"PHY102 — Physics Lab",room:"Lab"},
+ {d:5,day:"Friday",s:12*60,e:13*60+30,time:"12:00 – 1:30 PM",cls:"TRM107",room:"M1102"},
+ {d:5,day:"Friday",s:14*60,e:15*60+30,time:"2:00 – 3:30 PM",cls:"PHY101",room:"M2103"},
+ {d:5,day:"Friday",s:15*60+30,e:17*60,time:"3:30 – 5:00 PM",cls:"MAT101",room:"M2103"}
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const isExt = u => /^https?:/.test(u);
+let activeKind = "all", query = "";
+
+function fileRow([t,u,k], extra=""){
+  const ext = isExt(u) ? ' target="_blank" rel="noopener"' : (u.startsWith("#") ? "" : "");
+  return `<li><a href="${u}"${ext} class="${extra}"><span>${isExt(u)?"🔗":(u.startsWith("#")?"⬇":"📄")}</span><span class="t">${esc(t)}</span><span class="tag k-${k}">${KINDS[k]}</span></a></li>`;
+}
+function cardHTML(s, opts={}){
+  const files = s.files;
+  return `<article class="card" data-code="${s.code}">
+    <div class="card-top"><div class="avatar">${s.icon}</div>
+      <div><span class="code">${s.code}</span><h4>${esc(s.name)}</h4>${s.teacher?`<div class="teacher">👤 ${esc(s.teacher)}</div>`:""}</div>
+      <span class="count">${files.length}</span></div>
+    ${s.desc?`<p class="desc">${esc(s.desc)}</p>`:""}
+    <ul class="files">${files.map((f,i)=>fileRow(f).replace("<li>",`<li class="${opts.fold&&i>=5?"more":""}" data-k="${f[2]}" data-t="${esc((f[0]+" "+KINDS[f[2]]).toLowerCase())}">`).replace(/<li class="more"/,'<li class="more"')).join("")}</ul>
+    ${opts.fold&&files.length>5?`<button class="toggle" type="button">Show all ${files.length} files ▾</button>`:""}
+  </article>`;
+}
+
+/* ---------- render ---------- */
+function renderSubjects(){
+  const g = $("#subjectGrid");
+  g.innerHTML = SUBJECTS.map(s=>cardHTML(s,{fold:true})).join("");
+  g.querySelectorAll(".toggle").forEach(b=>b.addEventListener("click",()=>{
+    const ul=b.previousElementSibling, open=ul.classList.toggle("open");
+    b.textContent = open ? "Show less ▴" : `Show all ${ul.children.length} files ▾`;
+  }));
+}
+function renderChips(){
+  const c=$("#chips");
+  c.innerHTML = `<button class="chip on" data-k="all">All</button>` +
+    Object.entries(KINDS).filter(([k])=>k!=="lab").map(([k,v])=>`<button class="chip" data-k="${k}">${v}</button>`).join("");
+  c.addEventListener("click",e=>{
+    const b=e.target.closest(".chip"); if(!b) return;
+    activeKind=b.dataset.k;
+    c.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));
+    applyFilter();
+  });
+}
+function applyFilter(){
+  const q=query.trim().toLowerCase(), filtering = q || activeKind!=="all";
+  let anyCard=false;
+  document.querySelectorAll("#subjectGrid .card").forEach(card=>{
+    const s=SUBJECTS.find(x=>x.code===card.dataset.code);
+    const meta=(s.code+" "+s.name+" "+s.teacher).toLowerCase();
+    const metaHit = q && meta.includes(q);
+    let visible=0;
+    card.querySelectorAll(".files li").forEach(li=>{
+      const kOk = activeKind==="all" || li.dataset.k===activeKind;
+      const qOk = !q || metaHit || li.dataset.t.includes(q);
+      const show = kOk && qOk;
+      li.classList.toggle("hidden",!show);
+      if(show) visible++;
+    });
+    const ul=card.querySelector(".files");
+    // when filtering, reveal folded items; otherwise respect the fold
+    ul.classList.toggle("open", filtering || (card.querySelector(".toggle")?.textContent.includes("less")));
+    const tg=card.querySelector(".toggle"); if(tg) tg.classList.toggle("hidden",filtering);
+    card.querySelector(".count").textContent = visible;
+    card.classList.toggle("hidden", visible===0);
+    if(visible) anyCard=true;
+  });
+  $("#noRes").classList.toggle("hidden", anyCard);
+}
+
+function renderRoutine(){
+  const now=new Date(), day=now.getDay(), mins=now.getHours()*60+now.getMinutes();
+  $("#routineBody").innerHTML = ROUTINE.map(r=>`<tr class="${r.d===day?"today":""}"><td>${r.day}${r.d===day?" · Today":""}</td><td>${r.time}</td><td>${r.cls}</td><td>${r.room}</td></tr>`).join("");
+  // next / current class
+  const box=$("#next"); box.className="next";
+  const ordered = ROUTINE.map(r=>({...r,off:((r.d-day+7)%7)*1440 + r.s - mins, end:((r.d-day+7)%7)*1440 + r.e - mins}));
+  const current = ordered.find(r=>r.off<=0 && r.end>0);
+  let nxt = ordered.filter(r=>r.off>0).sort((a,b)=>a.off-b.off)[0] || ordered.map(r=>({...r,off:r.off+7*1440})).sort((a,b)=>a.off-b.off)[0];
+  if(current){
+    box.innerHTML=`<span class="dot"></span><div><small>Happening now</small><b>${current.cls}</b> · ${current.time} · ${current.room}</div>`;
+  } else {
+    box.classList.add("off");
+    const h=Math.floor(nxt.off/60), d=Math.floor(h/24);
+    const when = d>=1 ? `in ${d} day${d>1?"s":""} ${h%24}h` : (h>=1 ? `in ${h}h ${nxt.off%60}m` : `in ${nxt.off} min`);
+    box.innerHTML=`<span class="dot"></span><div><small>Next class — ${when}</small><b>${nxt.cls}</b> · ${nxt.day}, ${nxt.time} · ${nxt.room}</div>`;
+  }
+}
+
+function renderCountdown(){
+  const diff=DEADLINE-new Date(), box=$("#cd"), dl=$("#deadline");
+  if(diff<=0){
+    dl.querySelector(".txt").innerHTML="✅ <strong>The Chemistry lab report deadline has passed.</strong><br>Check your CR for any updates.";
+    box.innerHTML=""; $("#sDays").textContent="0"; return;
+  }
+  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+  box.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+  $("#sDays").textContent=d;
+}
+
+/* ---------- init ---------- */
+renderSubjects(); renderChips();
+$("#assignGrid").innerHTML = ASSIGNMENTS.map(s=>cardHTML(s)).join("");
+$("#labGrid").innerHTML = LABS.map(s=>cardHTML(s)).join("");
+$("#sSubjects").textContent = SUBJECTS.length;
+$("#sFiles").textContent = new Set([...SUBJECTS,...ASSIGNMENTS,...LABS].flatMap(s=>s.files).map(f=>f[1]).filter(u=>u.endsWith(".pdf"))).size;
+$("#sLabs").textContent = LAB_SUBMITTED+"/"+LAB_TOTAL;
+$("#updated").textContent = LAST_UPDATED;
+renderRoutine(); renderCountdown();
+setInterval(renderCountdown,1000); setInterval(renderRoutine,60000);
+
+$("#q").addEventListener("input",e=>{query=e.target.value; applyFilter(); if(query) $("#subjects").scrollIntoView({behavior:"smooth"});});
+document.addEventListener("keydown",e=>{
+  if(e.key==="/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("#q").focus();}
+  if(e.key==="Escape" && document.activeElement===$("#q")){$("#q").value="";query="";applyFilter();$("#q").blur();}
+});
+
+/* dismiss deadline (remembered for this browser session only) */
+try{ if(sessionStorage.getItem("dl-closed")) $("#deadline").classList.add("hidden"); }catch(e){}
+$("#dlClose").addEventListener("click",()=>{ $("#deadline").classList.add("hidden"); try{sessionStorage.setItem("dl-closed","1")}catch(e){} });
+
+/* theme */
+const root=document.documentElement, tb=$("#themeBtn");
+function setTheme(t){ root.dataset.theme=t; tb.textContent = t==="dark"?"☀️":"🌙"; try{localStorage.setItem("theme",t)}catch(e){} }
+let saved=null; try{saved=localStorage.getItem("theme")}catch(e){}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+tb.addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark"));
+
+/* exam image lightbox */
+const lb=$("#lb");
+$("#examImg").addEventListener("click",e=>{ e.preventDefault(); lb.querySelector("img").src="files/final-exam-routine-batch66.png"; lb.showModal(); });
+lb.addEventListener("click",e=>{ if(e.target===lb||e.target.tagName==="BUTTON") lb.close(); });
+
+/* back to top + active nav */
+const topBtn=$("#top");
+addEventListener("scroll",()=>topBtn.classList.toggle("show",scrollY>500),{passive:true});
+topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(en=>en.forEach(x=>{ if(x.isIntersecting) links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+x.target.id)); }),{rootMargin:"-40% 0px -55% 0px"});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute("href")); if(t) io.observe(t);});
+</script>
 </body>
 </html>
