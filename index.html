@@ -171,7 +171,7 @@ footer p+p{margin-top:4px;opacity:.8}
   <div class="wrap">
     <a class="logo" href="#top-of-page">🧵 Textile 66 · Study Hub</a>
     <nav aria-label="Main">
-      <a href="#subjects">Subjects</a><a href="#exam">Exam</a><a href="#routine">Routine</a><a href="#assignments">Assignments</a><a href="#lab">Lab Reports</a>
+      <a href="#subjects">Subjects</a><a href="#exam">Exam</a><a href="#routine">Routine</a><a href="#assignments">Assignments</a><a href="#lab">Lab Reports</a><a href="#umis">UMIS</a>
     </nav>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Dark / light">🌙</button>
   </div>
@@ -262,6 +262,23 @@ footer p+p{margin-top:4px;opacity:.8}
     <div class="grid" id="labGrid"></div>
   </section>
 
+  <!-- UMIS -->
+  <section id="umis">
+    <div class="sec-head"><div><h3>🎓 University UMIS Portal</h3><p>The official student portal of the University of South Asia.</p></div></div>
+    <article class="card">
+      <div class="card-top"><div class="avatar">🏛️</div><div><span class="code">UMIS</span><h4>University Management Information System</h4></div></div>
+      <p class="desc">UMIS is the university's official online portal for students. Log in with your <strong>Student ID</strong> and <strong>password</strong> to manage everything about your studies in one place:</p>
+      <ul class="files">
+        <li><a href="http://103.17.39.161/Login/Default.aspx" target="_blank" rel="noopener"><span>📊</span><span class="t"><strong>Results</strong> — check your semester grades &amp; academic record</span></a></li>
+        <li><a href="http://103.17.39.161/Login/Default.aspx" target="_blank" rel="noopener"><span>📝</span><span class="t"><strong>Course registration</strong> — register / advise courses for the new semester</span></a></li>
+        <li><a href="http://103.17.39.161/Login/Default.aspx" target="_blank" rel="noopener"><span>💳</span><span class="t"><strong>Dues &amp; payments</strong> — see your tuition dues and payment history</span></a></li>
+        <li><a href="http://103.17.39.161/Login/Default.aspx" target="_blank" rel="noopener"><span>👤</span><span class="t"><strong>Your profile</strong> — your student information held by the university</span></a></li>
+      </ul>
+      <a class="btn btn-brand" href="http://103.17.39.161/Login/Default.aspx" target="_blank" rel="noopener" style="margin-top:14px;align-self:flex-start">🔑 Open UMIS — Login</a>
+      <p class="desc" style="margin-top:12px">Note: the portal runs on the university's own server, so your browser may show a “Not secure” message — that is normal for this site; just continue to the login page. If the page loads slowly, wait a moment or try again.</p>
+    </article>
+  </section>
+
   <section>
     <div class="notice">📚 <strong>Central Library:</strong> University of South Asia students get free access to <strong>Research4Life</strong> (Hinari, AGORA, ARDI, OARE, GOALI) for research journals and books — <a href="https://portal.research4life.org/" target="_blank" rel="noopener">portal.research4life.org</a>. Login details are on the Central Library notice board.</div>
   </section>
@@ -288,7 +305,7 @@ footer p+p{margin-top:4px;opacity:.8}
       kind = note | suggest | qa | assign | cover | lab | ref
    3. Change LAST_UPDATED. Done!
    ===================================================================== */
-const LAST_UPDATED = "2 December 2026";
+const LAST_UPDATED = "3 December 2026";
 const DEADLINE = new Date("2026-12-04T09:00:00+06:00");   // Chem lab report submission: Fri 4 Dec, 9:00 AM
 const LAB_SUBMITTED = 9, LAB_TOTAL = 9;
 
