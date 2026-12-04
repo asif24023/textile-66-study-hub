@@ -195,12 +195,6 @@ footer p+p{margin-top:4px;opacity:.8}
 
 <main class="wrap">
 
-  <div class="deadline" id="deadline" role="alert">
-    <div class="txt">📢 <strong>Submission Deadline — Friday, 4 December 2026, 9:00 AM</strong><br>Chemistry Lab Reports must be submitted by 9:00 AM on this day. Please prepare yours in time.</div>
-    <div class="cd" id="cd" aria-live="off"></div>
-    <button class="x" id="dlClose" aria-label="Dismiss">×</button>
-  </div>
-
   <!-- OVERVIEW -->
   <section id="overview">
     <div class="sec-head"><div><h3>📋 Assignments &amp; Lab Reports — At a Glance</h3><p>Everything there is this semester, in one place. Tap any item to jump straight to its card.</p></div></div>
@@ -306,7 +300,6 @@ footer p+p{margin-top:4px;opacity:.8}
    3. Change LAST_UPDATED. Done!
    ===================================================================== */
 const LAST_UPDATED = "4 December 2026";
-const DEADLINE = new Date("2026-12-04T09:00:00+06:00");   // Chem lab report submission: Fri 4 Dec, 9:00 AM
 const LAB_SUBMITTED = 9, LAB_TOTAL = 9;
 
 const KINDS = {note:"Notes",suggest:"Suggestions",qa:"Q&A",assign:"Assignment",cover:"Cover",lab:"Lab",ref:"Reference"};
@@ -484,16 +477,6 @@ function renderRoutine(){
   }
 }
 
-function renderCountdown(){
-  const diff=DEADLINE-new Date(), box=$("#cd"), dl=$("#deadline");
-  if(diff<=0){
-    dl.querySelector(".txt").innerHTML="✅ <strong>The Chemistry lab report deadline has passed.</strong><br>Check your CR for any updates.";
-    box.innerHTML=""; return;
-  }
-  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
-  box.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
-}
-
 /* ---------- init ---------- */
 renderSubjects(); renderChips();
 $("#assignGrid").innerHTML = ASSIGNMENTS.map(s=>cardHTML(s)).join("");
@@ -501,18 +484,14 @@ $("#labGrid").innerHTML = LABS.map(s=>cardHTML(s)).join("");
 document.querySelectorAll("#assignGrid .card").forEach(c=>c.id="go-assign-"+c.dataset.code.toLowerCase());
 document.querySelectorAll("#labGrid .card").forEach(c=>c.id="go-lab-"+c.dataset.code.toLowerCase());
 $("#updated").textContent = LAST_UPDATED;
-renderRoutine(); renderCountdown();
-setInterval(renderCountdown,1000); setInterval(renderRoutine,60000);
+renderRoutine();
+setInterval(renderRoutine,60000);
 
 $("#q").addEventListener("input",e=>{query=e.target.value; applyFilter(); if(query) $("#subjects").scrollIntoView({behavior:"smooth"});});
 document.addEventListener("keydown",e=>{
   if(e.key==="/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("#q").focus();}
   if(e.key==="Escape" && document.activeElement===$("#q")){$("#q").value="";query="";applyFilter();$("#q").blur();}
 });
-
-/* dismiss deadline (remembered for this browser session only) */
-try{ if(sessionStorage.getItem("dl-closed")) $("#deadline").classList.add("hidden"); }catch(e){}
-$("#dlClose").addEventListener("click",()=>{ $("#deadline").classList.add("hidden"); try{sessionStorage.setItem("dl-closed","1")}catch(e){} });
 
 /* theme */
 const root=document.documentElement, tb=$("#themeBtn");
