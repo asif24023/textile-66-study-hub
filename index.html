@@ -111,6 +111,8 @@ section{margin-top:38px}
 .count{margin-left:auto;background:var(--brand-l);color:var(--brand-d);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
 .card .desc{color:var(--muted);font-size:14px;margin:-4px 0 10px}
 .files{list-style:none;display:flex;flex-direction:column;gap:6px}
+.fgroup{font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);padding:8px 2px 2px;border-bottom:1px dashed var(--border);margin-top:4px}
+.fgroup:first-child{margin-top:0;padding-top:0}
 .files a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;transition:.12s;background:var(--bg)}
 .files a:hover{border-color:var(--brand);background:var(--brand-l)}
 .files .t{flex:1}
@@ -306,56 +308,56 @@ const KINDS = {note:"Notes",suggest:"Suggestions",qa:"Q&A",assign:"Assignment",c
 
 const SUBJECTS = [
  {code:"CHE101",name:"Chemistry I (Theory)",teacher:"Tania Nazneen",icon:"🧪",files:[
-  ["Solution & Concentration","files/che101-solution-and-concentration.pdf","note"],
-  ["Questions — Simple Answers","files/che101-questions-simple-answers.pdf","qa"],
-  ["Questions (Original)","files/che101-questions-original.pdf","qa"],
-  ["Solution — Q&A (10 Questions)","files/che101-solution-qa.pdf","qa"],
-  ["Assignment — Easy Answers","files/chemistry-assignment-easy-answers.pdf","assign"],
-  ["Assignment — Complete","files/chemistry-assignment-complete.pdf","assign"],
-  ["Assignment Cover","files/chemistry-assignment-cover.pdf","cover"],
-  ["Periodic Table","files/che101-periodic-table.pdf","ref"]]},
+  ["Solution & Concentration","files/che101-solution-and-concentration.pdf","note","F"],
+  ["Solution — Q&A (10 Questions)","files/che101-solution-qa.pdf","qa","F"],
+  ["Questions — Simple Answers","files/che101-questions-simple-answers.pdf","qa","M"],
+  ["Questions (Original)","files/che101-questions-original.pdf","qa","M"],
+  ["Assignment — Easy Answers","files/chemistry-assignment-easy-answers.pdf","assign","M"],
+  ["Assignment — Complete","files/chemistry-assignment-complete.pdf","assign","M"],
+  ["Assignment Cover","files/chemistry-assignment-cover.pdf","cover","M"],
+  ["Periodic Table","files/che101-periodic-table.pdf","ref","M"]]},
  {code:"CHE102",name:"Chemistry I (Practical)",teacher:"Md. Ataur Rahman (Dolon)",icon:"⚗️",files:[
   ["Practical Sheet (Acid & Basic Radicals)","files/che102-practical-sheet.pdf","note"],
   ["Lab Cover Page","files/chemistry-lab-cover.pdf","cover"],
   ["Lab Reports 1–9 (see Lab Reports section)","#lab","lab"]]},
  {code:"PHY101",name:"Physics I (Theory)",teacher:"Md. Kamrul Hasan Khan",icon:"⚛️",files:[
-  ["Midterm Suggestions (Solved)","files/phy101-midterm-suggestions.pdf","suggest"],
-  ["Midterm Answers","files/phy101-midterm-answers.pdf","qa"],
-  ["Force & Motion","files/phy101-force-and-motion.pdf","note"],
-  ["Work, Energy & Power","files/phy101-work-energy-power.pdf","note"],
-  ["Elastic & Inelastic Collision","files/phy101-elastic-inelastic-collision.pdf","note"],
-  ["Rotational Kinematics","files/phy101-rotational-kinematics.pdf","note"],
-  ["Assignment-1 Answers","files/physics-assignment-1-answers.pdf","assign"],
-  ["Assignment Cover","files/physics-assignment-cover.pdf","cover"]]},
+  ["Midterm Suggestions (Solved)","files/phy101-midterm-suggestions.pdf","suggest","M"],
+  ["Midterm Answers","files/phy101-midterm-answers.pdf","qa","M"],
+  ["Force & Motion","files/phy101-force-and-motion.pdf","note","M"],
+  ["Work, Energy & Power","files/phy101-work-energy-power.pdf","note","M"],
+  ["Elastic & Inelastic Collision","files/phy101-elastic-inelastic-collision.pdf","note","M"],
+  ["Rotational Kinematics","files/phy101-rotational-kinematics.pdf","note","M"],
+  ["Assignment-1 Answers","files/physics-assignment-1-answers.pdf","assign","M"],
+  ["Assignment Cover","files/physics-assignment-cover.pdf","cover","M"]]},
  {code:"PHY102",name:"Physics I (Practical)",teacher:"Asif Karim",icon:"🔬",files:[
-  ["Lab Manual","files/phy102-lab-manual.pdf","note"],
-  ["Suggestions & Answers","files/phy102-suggestions-answers.pdf","suggest"],
-  ["Final Short Questions — 7 Questions","files/phy102-final-short-questions.pdf","suggest"],
-  ["Midterm Q&A","files/phy102-midterm-qa.pdf","qa"],
-  ["Q6 Spring Answer","files/phy102-q6-spring-answer.pdf","qa"],
-  ["Physics Lab Reports (Blank + Filled)","#lab","lab"],
-  ["Lab Report Book — Final Term (Blank)","files/phy102-lab-report-book-final.pdf","lab"]]},
+  ["Final Short Questions — 7 Questions","files/phy102-final-short-questions.pdf","suggest","F"],
+  ["Lab Report Book — Final Term (Blank)","files/phy102-lab-report-book-final.pdf","lab","F"],
+  ["Lab Manual","files/phy102-lab-manual.pdf","note","M"],
+  ["Suggestions & Answers","files/phy102-suggestions-answers.pdf","suggest","M"],
+  ["Midterm Q&A","files/phy102-midterm-qa.pdf","qa","M"],
+  ["Q6 Spring Answer","files/phy102-q6-spring-answer.pdf","qa","M"],
+  ["Physics Lab Reports (Blank + Filled)","#lab","lab","M"]]},
  {code:"MAT101",name:"Mathematics I",teacher:"Mehedi Hasan Sowrov",icon:"📐",files:[
-  ["Midterm Suggestions","files/mat101-suggestions.pdf","suggest"],
-  ["Functions","files/mat101-functions.pdf","note"],
-  ["Limits","files/mat101-limits.pdf","note"],
-  ["Integral Calculus","files/mat101-integral-calculus.pdf","note"],
-  ["Rolle & MVT Sheet","files/mat101-rolle-mvt-sheet.pdf","note"],
-  ["Gamma Function","files/mat101-gamma-function.pdf","note"],
-  ["Straight Line Notes 1","files/straightline-notes-1.pdf","note"],
-  ["Straight Line Notes 2","files/straightline-notes-2.pdf","note"],
-  ["Assignment-02 (see Assignments section)","#assignments","assign"]]},
+  ["Gamma Function","files/mat101-gamma-function.pdf","note","F"],
+  ["Straight Line Notes 1","files/straightline-notes-1.pdf","note","F"],
+  ["Straight Line Notes 2","files/straightline-notes-2.pdf","note","F"],
+  ["Assignment-02 (see Assignments section)","#assignments","assign","F"],
+  ["Midterm Suggestions","files/mat101-suggestions.pdf","suggest","M"],
+  ["Functions","files/mat101-functions.pdf","note","M"],
+  ["Limits","files/mat101-limits.pdf","note","M"],
+  ["Integral Calculus","files/mat101-integral-calculus.pdf","note","M"],
+  ["Rolle & MVT Sheet","files/mat101-rolle-mvt-sheet.pdf","note","M"]]},
  {code:"TRM107",name:"Textile Raw Materials I",teacher:"Mst. Sormi Shattar",icon:"🧶",files:[
-  ["Suggestions with Answers","files/trm107-suggestions-answers.pdf","suggest"],
-  ["Midterm Answers","files/trm107-midterm-answers.pdf","qa"],
-  ["Wool Fiber","files/trm107-wool-fiber.pdf","note"],
-  ["Flax","files/trm107-flax.pdf","note"],
-  ["Silk","files/trm107-silk.pdf","note"],
-  ["Flax — Final (Ma'am's PDF)","files/trm107-flax-final.pdf","note"],
-  ["Silk — Final (Ma'am's PDF)","files/trm107-silk-final.pdf","note"],
-  ["TRM Book — Final (Ma'am's copy, Drive)","https://drive.google.com/file/d/1cCGNVT84xsH01wEvN2psc6JNkvgrKKYy/view","ref"],
-  ["Assignment Cover","files/trm107-assignment-cover.pdf","cover"],
-  ["Full Book (Google Drive)","https://drive.google.com/file/d/1lO9g2luYTlHI2SRu32GFARS6Xzwb4gv9/view","ref"]]}
+  ["Flax — Final (Ma'am's PDF)","files/trm107-flax-final.pdf","note","F"],
+  ["Silk — Final (Ma'am's PDF)","files/trm107-silk-final.pdf","note","F"],
+  ["TRM Book — Final (Ma'am's copy, Drive)","https://drive.google.com/file/d/1cCGNVT84xsH01wEvN2psc6JNkvgrKKYy/view","ref","F"],
+  ["Suggestions with Answers","files/trm107-suggestions-answers.pdf","suggest","M"],
+  ["Midterm Answers","files/trm107-midterm-answers.pdf","qa","M"],
+  ["Wool Fiber","files/trm107-wool-fiber.pdf","note","M"],
+  ["Flax","files/trm107-flax.pdf","note","M"],
+  ["Silk","files/trm107-silk.pdf","note","M"],
+  ["Assignment Cover","files/trm107-assignment-cover.pdf","cover","M"],
+  ["Full Book (Google Drive)","https://drive.google.com/file/d/1lO9g2luYTlHI2SRu32GFARS6Xzwb4gv9/view","ref","M"]]}
 ];
 
 const ASSIGNMENTS = [
@@ -376,10 +378,10 @@ const LABS = [
  {code:"CHE102",name:"Chem Lab Reports",desc:"All 9 reports submitted — the complete set.",icon:"⚗️",files:[
   ...[1,2,3,4,5,6,7,8,9].map(n=>["Report "+n,"files/chem-lab-report-"+n+".pdf","lab"]),
   ["Lab Cover Page","files/chemistry-lab-cover.pdf","cover"]]},
- {code:"PHY102",name:"Physics Lab Reports — Exp 1 & 3",desc:"Two PDFs: the blank report book (tables empty) and the filled copy. Fill the blank one by following the filled copy. Plus the final-term blank report book (cooling method, flywheel, lens).",icon:"🔬",files:[
-  ["Blank Report Book (Exp 1 & 3)","files/physics-lab-report-blank.pdf","lab"],
-  ["Filled Copy — Asif's Report","files/physics-lab-report.pdf","lab"],
-  ["Lab Report Book — Final Term (Blank)","files/phy102-lab-report-book-final.pdf","lab"]]}
+ {code:"PHY102",name:"Physics Lab Reports",desc:"Midterm: the blank report book (Exp 1 & 3, tables empty) and the filled copy — fill the blank one by following the filled copy. Final term: the new blank report book (cooling method, flywheel, lens).",icon:"🔬",files:[
+  ["Lab Report Book — Final Term (Blank)","files/phy102-lab-report-book-final.pdf","lab","F"],
+  ["Blank Report Book (Exp 1 & 3)","files/physics-lab-report-blank.pdf","lab","M"],
+  ["Filled Copy — Asif's Report","files/physics-lab-report.pdf","lab","M"]]}
 ];
 
 const ROUTINE = [
@@ -403,13 +405,25 @@ function fileRow([t,u,k], extra=""){
 }
 function cardHTML(s, opts={}){
   const files = s.files;
+  const grouped = files.some(f=>f[3]);
+  const row = (f,i,fold)=>fileRow(f).replace("<li>",`<li class="${fold&&i>=5?"more":""}" data-k="${f[2]}" data-t="${esc((f[0]+" "+KINDS[f[2]]).toLowerCase())}">`);
+  let listHTML, fold = opts.fold && !grouped;
+  if(grouped){
+    const fin = files.filter(f=>f[3]==="F"), mid = files.filter(f=>f[3]!=="F");
+    listHTML = `<ul class="files">` +
+      (fin.length?`<li class="fgroup">Final Term</li>`+fin.map(f=>row(f,0,false)).join(""):"") +
+      (mid.length?`<li class="fgroup">Midterm</li>`+mid.map(f=>row(f,0,false)).join(""):"") +
+      `</ul>`;
+  } else {
+    listHTML = `<ul class="files">${files.map((f,i)=>row(f,i,fold)).join("")}</ul>`;
+  }
   return `<article class="card" data-code="${s.code}">
     <div class="card-top"><div class="avatar">${s.icon}</div>
       <div><span class="code">${s.code}</span><h4>${esc(s.name)}</h4>${s.teacher?`<div class="teacher">👤 ${esc(s.teacher)}</div>`:""}</div>
       <span class="count">${files.length}</span></div>
     ${s.desc?`<p class="desc">${esc(s.desc)}</p>`:""}
-    <ul class="files">${files.map((f,i)=>fileRow(f).replace("<li>",`<li class="${opts.fold&&i>=5?"more":""}" data-k="${f[2]}" data-t="${esc((f[0]+" "+KINDS[f[2]]).toLowerCase())}">`).replace(/<li class="more"/,'<li class="more"')).join("")}</ul>
-    ${opts.fold&&files.length>5?`<button class="toggle" type="button">Show all ${files.length} files ▾</button>`:""}
+    ${listHTML}
+    ${fold&&files.length>5?`<button class="toggle" type="button">Show all ${files.length} files ▾</button>`:""}
   </article>`;
 }
 
@@ -442,6 +456,7 @@ function applyFilter(){
     const metaHit = q && meta.includes(q);
     let visible=0;
     card.querySelectorAll(".files li").forEach(li=>{
+      if(li.classList.contains("fgroup")){ li.classList.toggle("hidden", !!filtering); return; }
       const kOk = activeKind==="all" || li.dataset.k===activeKind;
       const qOk = !q || metaHit || li.dataset.t.includes(q);
       const show = kOk && qOk;
