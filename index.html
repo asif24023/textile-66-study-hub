@@ -204,7 +204,7 @@ footer p+p{margin-top:4px;opacity:.8}
       <article class="card">
         <div class="card-top"><div class="avatar">✍️</div><div><span class="code">TOTAL — 4</span><h4>Assignments</h4></div><span class="count">4</span></div>
         <p class="desc"><a class="ov-link" href="#go-assign-phy101"><strong>1. Physics (PHY101) Assignment-1</strong> — Force, Momentum, Work-Energy &amp; Moment of Inertia · answers + cover page</a></p>
-        <p class="desc"><a class="ov-link" href="#go-assign-che101"><strong>2. Chemistry (CHE101) Theory Assignment</strong> — Atomic Structure &amp; Chemical Bonding · answers + cover page</a></p>
+        <p class="desc"><a class="ov-link" href="#go-assign-che101"><strong>2. Chemistry (CHE101) Theory Assignment</strong> — Atomic Structure &amp; Chemical Bonding · answers + cover page · Final Assignment: 18 short answers</a></p>
         <p class="desc"><a class="ov-link" href="#go-assign-mat101"><strong>3. Math (MAT101) Assignment-02</strong> — Co-ordinate Geometry: Pair of Straight Lines &amp; Transformation of Axes · question + answers + blank cover</a></p>
         <p class="desc"><a class="ov-link" href="#go-assign-trm107"><strong>4. Textile (TRM107) Assignment</strong> — Flax &amp; Silk: microscopic views, burning test, fibroin &amp; sericin, silk yarns · question</a></p>
       </article>
@@ -302,7 +302,7 @@ footer p+p{margin-top:4px;opacity:.8}
       kind = note | suggest | qa | assign | cover | lab | ref
    3. Change LAST_UPDATED. Done!
    ===================================================================== */
-const LAST_UPDATED = "4 December 2026";
+const LAST_UPDATED = "5 December 2026";
 const LAB_SUBMITTED = 9, LAB_TOTAL = 9;
 
 const KINDS = {note:"Notes",suggest:"Suggestions",qa:"Q&A",assign:"Assignment",cover:"Cover",lab:"Lab",ref:"Reference"};
@@ -311,6 +311,7 @@ const SUBJECTS = [
  {code:"CHE101",name:"Chemistry I (Theory)",teacher:"Tania Nazneen",icon:"🧪",files:[
   ["Solution & Concentration","files/che101-solution-and-concentration.pdf","note","F"],
   ["Q&A — Solution, Equilibrium & Colloid (18 Questions)","files/che101-solution-qa.pdf","qa","F"],
+  ["Theory Assignment (Final) — Short Answers (18 Q)","files/che101-theory-assignment-final-answers.pdf","assign","F"],
   ["Questions — Simple Answers","files/che101-questions-simple-answers.pdf","qa","M"],
   ["Questions (Original)","files/che101-questions-original.pdf","qa","M"],
   ["Assignment — Easy Answers","files/chemistry-assignment-easy-answers.pdf","assign","M"],
@@ -371,7 +372,8 @@ const ASSIGNMENTS = [
  {code:"CHE101",name:"Chemistry Theory Assignment",desc:"Atomic Structure and Chemical Bonding",icon:"🧪",files:[
   ["Easy Answers (23 Q&A)","files/chemistry-assignment-easy-answers.pdf","assign"],
   ["Complete (Q14 Diagrams)","files/chemistry-assignment-complete.pdf","assign"],
-  ["Cover Page","files/chemistry-assignment-cover.pdf","cover"]]},
+  ["Cover Page","files/chemistry-assignment-cover.pdf","cover"],
+  ["Final Assignment — Short Answers (18 Q)","files/che101-theory-assignment-final-answers.pdf","assign"]]},
  {code:"PHY101",name:"Physics Assignment-1",desc:"Force, Momentum, Work-Energy and Moment of Inertia",icon:"⚛️",files:[
   ["Answers","files/physics-assignment-1-answers.pdf","assign"],
   ["Cover Page","files/physics-assignment-cover.pdf","cover"]]},
